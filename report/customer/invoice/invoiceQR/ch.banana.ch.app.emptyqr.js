@@ -1,4 +1,4 @@
-// Copyright [2025] [Banana.ch SA - Lugano Switzerland]
+// Copyright [2026] [Banana.ch SA - Lugano Switzerland]
 // 
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
 //
 // @id = ch.banana.ch.app.emptyqr
 // @api = 1.0
-// @pubdate = 2025-06-17
+// @pubdate = 2026-12-01
 // @publisher = Banana.ch SA
 // @description = Letter-Invoice with Swiss QR
 // @description.it = Lettera-Fattura con QR Svizzera
@@ -1018,10 +1018,8 @@ function initQRSettings(userParam) {
   qrSettings.qr_code_creditor_country = "";
   
   qrSettings.qr_code_additional_information = '';
-  if (userParam.customer_address_include || userParam.amount_include) {
-    if (userParam.additional_information) {
-      qrSettings.qr_code_additional_information = userParam.additional_information.trim();
-    } 
+  if (userParam.additional_information) {
+    qrSettings.qr_code_additional_information = userParam.additional_information.trim();
   }
 
   qrSettings.qr_code_billing_information = false;
