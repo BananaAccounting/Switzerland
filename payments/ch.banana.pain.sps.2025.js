@@ -78,7 +78,7 @@ var DomBuilderSPS2025 = class DomBuilderSPS2025 extends DomBuilder {
      * @param CustomerCreditTransferInformation $transactionInformation
      */
     appendUltimateDebtorAddressToDomElement(ultimateDebtor, transactionInformation) {
-        if (transactionInformation.getUltimateDebtorCountry().length < 0 && transactionInformation.getUltimateDebtorTown().length < 0) {
+        if (transactionInformation.getUltimateDebtorCountry().length <= 0 && transactionInformation.getUltimateDebtorTown().length <= 0) {
             return; // No address exists, nothing to do.
         }
 

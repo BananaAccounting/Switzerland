@@ -14,7 +14,7 @@
 //
 // @id = ch.banana.switzerland.pain001
 // @api = 1.0
-// @pubdate = 2026-10-16
+// @pubdate = 2026-11-10
 // @publisher = Banana.ch SA
 // @description = Credit Transfer File for Switzerland (pain.001)
 // @task = accounting.payment
@@ -226,7 +226,7 @@ function Pain001Switzerland(banDocument) {
     this.ID_ERR_ELEMENT_COUNTRYCODE_REQUIRED = "ID_ERR_ELEMENT_COUNTRYCODE_REQUIRED";
     this.ID_ERR_EXPERIMENTAL_REQUIRED = "ID_ERR_EXPERIMENTAL_REQUIRED";
     this.ID_ERR_IBAN_NOTVALID = "ID_ERR_IBAN_NOTVALID";
-    this.ID_ERR_IBAN_REFERENCE_NOTVALID = "ID_ERR_IBAN_REFERENCE_NOTVALID";
+    this.ID_ERR_RF_REFERENCE_NOTVALID = "ID_ERR_RF_REFERENCE_NOTVALID";
     this.ID_ERR_LICENSE_NOTVALID = "ID_ERR_LICENSE_NOTVALID";
     this.ID_ERR_MESSAGE_EMPTY = "ID_ERR_MESSAGE_EMPTY";
     this.ID_ERR_MESSAGE_NOTVALID = "ID_ERR_MESSAGE_NOTVALID";
@@ -291,7 +291,7 @@ function Pain001Switzerland(banDocument) {
     });*/
     this.painFormats.push({
         "@appId": this.id,
-        "@description": "Swiss Payment Standard 2025 (pain.001.001.09.ch.03) [BETA]", 
+        "@description": "Swiss Payment Standard 2025 (pain.001.001.09.ch.03)", 
         "@format": this.ID_PAIN_FORMAT_001_001_09_CH_03_2025,
         "@version": this.version
     });
@@ -1363,8 +1363,8 @@ Pain001Switzerland.prototype.getErrorMessage = function (errorId) {
             return "The Experimental version is required";
         case this.ID_ERR_IBAN_NOTVALID:
             return "IBAN number is not valid";
-        case this.ID_ERR_IBAN_REFERENCE_NOTVALID:
-            return "QRIBAN is not valid";
+        case this.ID_ERR_RF_REFERENCE_NOTVALID:
+            return "Reference number is not valid";
         case this.ID_ERR_LICENSE_NOTVALID:
             return "This extension requires Banana Accounting+ Advanced";
         case this.ID_ERR_ONLY_EUR_ALLOWED:
@@ -1509,9 +1509,12 @@ Pain001Switzerland.prototype.initParam = function () {
 Pain001Switzerland.prototype.infoPaymObject = function (paymentObj, infoObj, row) {
     if (!paymentObj || !infoObj || !row || !this.banDocument)
         return;
-    
-    var lang = this.getLang();
 
+    var lang = this.getLang();
+    var methodId = paymentObj.methodId || "";
+    var reference = paymentObj.reference || "";
+
+    // Check IBAN / QR-IBAN
     if (!paymentObj.creditorIban) {
         var msg = this.getErrorMessage(this.ID_ERR_ELEMENT_EMPTY, lang);
         msg = msg.replace("%1", "Creditor IBAN");
@@ -1532,8 +1535,34 @@ Pain001Switzerland.prototype.infoPaymObject = function (paymentObj, infoObj, row
             };
             infoObj.push(infoMsg);
         }
+        else if (methodId === this.ID_PAYMENT_QRCODE) {
+            const hasReference = reference.length > 0;
+            const isRF = reference.startsWith("RF");
+            const qrIban = isQRIBAN(iban);
+            var errorId = "";
+
+            if (qrIban && (!hasReference || isRF)) {
+                errorId = this.ID_ERR_QRIBAN_REFERENCE_NOTVALID;
+            }
+            else if (qrIban && !validateQrReference(reference)) {
+                errorId = this.ID_ERR_RF_REFERENCE_NOTVALID;
+            }
+            else if (!qrIban && hasReference && !isRF) {
+                errorId = this.ID_ERR_RF_REFERENCE_NOTVALID;
+            }
+            else if (isRF && !validateRfReference(reference)) {
+                errorId = this.ID_ERR_RF_REFERENCE_NOTVALID;
+            }
+
+            if (errorId) {
+                var msg = this.getErrorMessage(errorId, lang);
+                msg = "<span style='color:red'>" + msg + "</span>";
+                infoObj.push({ 'text': msg });
+            }
+        }
     }
 
+    // Check Creditor Name
     if (!paymentObj.creditorName) {
         var msg = this.getErrorMessage(this.ID_ERR_ELEMENT_EMPTY, lang);
         msg = msg.replace("%1", "Creditor Name");
@@ -1543,17 +1572,82 @@ Pain001Switzerland.prototype.infoPaymObject = function (paymentObj, infoObj, row
         };
         infoObj.push(infoMsg);
     }
+    else if (paymentObj.creditorName.length > 70) {
+        var msg = this.getErrorMessage(this.ID_ERR_ELEMENT_EXCEEDED_LENGTH, lang);
+        msg = msg.replace("%1", "70");
+        msg = "<span style='color:red'>" + msg + "</span>";
+        infoObj.push({ 'text': msg });
+    }
 
-    if (!paymentObj.creditorCity) {
+    // Check Creditor structured address
+    if (paymentObj.creditorCity && !paymentObj.creditorCountry) {
+        var msg = this.getErrorMessage(this.ID_ERR_ELEMENT_EMPTY, lang);
+        msg = msg.replace("%1", "Creditor Country");
+        msg = "<span style='color:red'>" + msg + "</span>";
+        infoObj.push({ 'text': msg });
+    }
+    else if (paymentObj.creditorCountry &&
+        paymentObj.creditorCountry.length !== 2) {
+        var msg = this.getErrorMessage(this.ID_ERR_ELEMENT_COUNTRYCODE_REQUIRED, lang);
+        msg = "<span style='color:red'>" + msg + "</span>";
+        infoObj.push({ 'text': msg });
+    }
+
+    if (paymentObj.creditorCountry && !paymentObj.creditorCity) {
         var msg = this.getErrorMessage(this.ID_ERR_ELEMENT_EMPTY, lang);
         msg = msg.replace("%1", "Creditor City");
         msg = "<span style='color:red'>" + msg + "</span>";
-        let infoMsg = {
-            'text': msg
-        };
-        infoObj.push(infoMsg);
+        infoObj.push({ 'text': msg });
     }
 
+    // Check Ultimate Debtor Name
+    if ((paymentObj.ultimateDebtorCity ||
+        paymentObj.ultimateDebtorCountry) &&
+        !paymentObj.ultimateDebtorName) {
+        var msg = this.getErrorMessage(this.ID_ERR_ELEMENT_EMPTY, lang);
+        msg = msg.replace("%1", "Ultimate Debtor Name");
+        msg = "<span style='color:red'>" + msg + "</span>";
+        infoObj.push({ 'text': msg });
+    }
+
+    // Check Ultimate Debtor structured address
+    if (paymentObj.ultimateDebtorCity &&
+        !paymentObj.ultimateDebtorCountry) {
+        var msg = this.getErrorMessage(this.ID_ERR_ELEMENT_EMPTY, lang);
+        msg = msg.replace("%1", "Ultimate Debtor Country");
+        msg = "<span style='color:red'>" + msg + "</span>";
+        infoObj.push({ 'text': msg });
+    }
+    else if (paymentObj.ultimateDebtorCountry &&
+        paymentObj.ultimateDebtorCountry.length !== 2) {
+        var msg = this.getErrorMessage(this.ID_ERR_ELEMENT_COUNTRYCODE_REQUIRED, lang);
+        msg = "<span style='color:red'>" + msg + "</span>";
+        infoObj.push({ 'text': msg });
+    }
+
+    if (paymentObj.ultimateDebtorCountry &&
+        !paymentObj.ultimateDebtorCity) {
+        var msg = this.getErrorMessage(this.ID_ERR_ELEMENT_EMPTY, lang);
+        msg = msg.replace("%1", "Ultimate Debtor City");
+        msg = "<span style='color:red'>" + msg + "</span>";
+        infoObj.push({ 'text': msg });
+    }
+
+    // Check Currency
+    if (!paymentObj.currency) {
+        var msg = this.getErrorMessage(this.ID_ERR_ELEMENT_EMPTY, lang);
+        msg = msg.replace("%1", "Currency");
+        msg = "<span style='color:red'>" + msg + "</span>";
+        infoObj.push({ 'text': msg });
+    }
+    else if (methodId.startsWith(this.ID_PAYMENT_SEPA) &&
+        paymentObj.currency.trim().toLowerCase() !== "eur") {
+        var msg = this.getErrorMessage(this.ID_ERR_ONLY_EUR_ALLOWED, lang);
+        msg = "<span style='color:red'>" + msg + "</span>";
+        infoObj.push({ 'text': msg });
+    }
+
+    // Check Amount
     if (!paymentObj.amount) {
         var msg = this.getErrorMessage(this.ID_ERR_ELEMENT_EMPTY, lang);
         msg = msg.replace("%1", "Amount");
@@ -1597,7 +1691,6 @@ Pain001Switzerland.prototype.infoPaymObject = function (paymentObj, infoObj, row
             infoObj.push(infoMsg);
         }
     }
-
 }
 
 // Returns true if the given IBAN is present in the list of used IBANs.
@@ -2052,10 +2145,17 @@ Pain001Switzerland.prototype.validatePaymData = function (params) {
     var error = false;
     var methodId = '';
     var reference = '';
+    var creditorIban = '';
+    var creditorCity = '';
+    var creditorCountry = '';
+    var ultimateDebtorName = '';
+    var ultimateDebtorCity = '';
+    var ultimateDebtorCountry = '';
+
     for (var i = 0; i < params.data.length; i++) {
         if (params.data[i].name == 'methodId') {
             methodId = params.data[i].value;
-            if (params.data[i].value.length <= 0) {
+            if (!params.data[i].value || params.data[i].value.length <= 0) {
                 params.data[i].errorId = this.ID_ERR_ELEMENT_REQUIRED;
                 params.data[i].errorMsg = this.getErrorMessage(this.ID_ERR_ELEMENT_REQUIRED);
                 error = true;
@@ -2063,6 +2163,24 @@ Pain001Switzerland.prototype.validatePaymData = function (params) {
         }
         else if (params.data[i].name === "reference") {
             reference = params.data[i].value;
+        }
+        else if (params.data[i].name === "creditorIban") {
+            creditorIban = params.data[i].value;
+        }
+        else if (params.data[i].name === 'creditorCity') {
+            creditorCity = params.data[i].value || '';
+        }
+        else if (params.data[i].name === 'creditorCountry') {
+            creditorCountry = params.data[i].value || '';
+        }
+        else if (params.data[i].name === 'ultimateDebtorName') {
+            ultimateDebtorName = params.data[i].value || '';
+        }
+        else if (params.data[i].name === 'ultimateDebtorCity') {
+            ultimateDebtorCity = params.data[i].value || '';
+        }
+        else if (params.data[i].name === 'ultimateDebtorCountry') {
+            ultimateDebtorCountry = params.data[i].value || '';
         }
     }
 
@@ -2092,6 +2210,7 @@ Pain001Switzerland.prototype.validatePaymData = function (params) {
                 error = true;
             }
         }
+
         // check structured address
         // minimal address requirement: creditor name, country code and town name
         if (key === 'creditorName' && value.length <= 0) {
@@ -2105,33 +2224,73 @@ Pain001Switzerland.prototype.validatePaymData = function (params) {
             params.data[i].errorMsg = params.data[i].errorMsg.replace("%1", "70");
             error = true;
         }
-        if (key === 'creditorCountry' && value.length !== 2) {
+
+        // Creditor: City and Country must both be provided if an address exists.
+        if (key === 'creditorCountry' &&
+            ((creditorCity && !creditorCountry) ||
+             (creditorCountry && creditorCountry.length !== 2))) {
             params.data[i].errorId = this.ID_ERR_ELEMENT_COUNTRYCODE_REQUIRED;
             params.data[i].errorMsg = this.getErrorMessage(this.ID_ERR_ELEMENT_COUNTRYCODE_REQUIRED);
             error = true;
         }
-        if (key === 'creditorCity' && value.length <= 0) {
+        if (key === 'creditorCity' && creditorCountry && !creditorCity) {
             params.data[i].errorId = this.ID_ERR_ELEMENT_REQUIRED;
             params.data[i].errorMsg = this.getErrorMessage(this.ID_ERR_ELEMENT_REQUIRED);
             error = true;
         }
 
-        if (methodId == this.ID_PAYMENT_QRCODE_DESCRIPTION) {
+        // Ultimate Debtor: Name is required if an address exists.
+        if (key === 'ultimateDebtorName' &&
+            (ultimateDebtorCity || ultimateDebtorCountry) &&
+            !ultimateDebtorName) {
+            params.data[i].errorId = this.ID_ERR_ELEMENT_REQUIRED;
+            params.data[i].errorMsg = this.getErrorMessage(this.ID_ERR_ELEMENT_REQUIRED);
+            error = true;
+        }
+
+        // Ultimate Debtor: City and Country must both be provided if an address exists.
+        if (key === 'ultimateDebtorCountry' &&
+            ((ultimateDebtorCity && !ultimateDebtorCountry) ||
+             (ultimateDebtorCountry && ultimateDebtorCountry.length !== 2))) {
+            params.data[i].errorId = this.ID_ERR_ELEMENT_COUNTRYCODE_REQUIRED;
+            params.data[i].errorMsg = this.getErrorMessage(this.ID_ERR_ELEMENT_COUNTRYCODE_REQUIRED);
+            error = true;
+        }
+        if (key === 'ultimateDebtorCity' &&
+            ultimateDebtorCountry && !ultimateDebtorCity) {
+            params.data[i].errorId = this.ID_ERR_ELEMENT_REQUIRED;
+            params.data[i].errorMsg = this.getErrorMessage(this.ID_ERR_ELEMENT_REQUIRED);
+            error = true;
+        }
+
+        //IBAN and reference number
+        if (methodId === this.ID_PAYMENT_QRCODE_DESCRIPTION || methodId === this.ID_PAYMENT_QRCODE) {
             if (key === 'creditorIban') {
                 if (!value?.length) {
                     params.data[i].errorId = this.ID_ERR_ELEMENT_REQUIRED;
                 } else if (isValidIBAN(value) !== 1) {
                     params.data[i].errorId = this.ID_ERR_IBAN_NOTVALID;
-                } else {
-                    const hasReference = reference?.length > 0;
-                    const isRF = reference?.startsWith("RF");
-                    const qrIban = isQRIBAN(value);
+                }
 
-                    if (qrIban && (!hasReference || isRF)) {
-                        params.data[i].errorId = this.ID_ERR_QRIBAN_REFERENCE_NOTVALID;
-                    } else if (!qrIban && hasReference && !isRF) {
-                        params.data[i].errorId = this.ID_ERR_IBAN_REFERENCE_NOTVALID;
-                    }
+                if (params.data[i].errorId) {
+                    params.data[i].errorMsg =
+                        this.getErrorMessage(params.data[i].errorId);
+                    error = true;
+                }
+            }
+            else if (key === 'reference') {
+                const hasReference = reference?.length > 0;
+                const isRF = reference?.startsWith("RF");
+                const qrIban = isQRIBAN(creditorIban);
+
+                if (qrIban && (!hasReference || isRF)) {
+                    params.data[i].errorId = this.ID_ERR_QRIBAN_REFERENCE_NOTVALID;
+                } else if (qrIban && !validateQrReference(reference)) {
+                    params.data[i].errorId = this.ID_ERR_RF_REFERENCE_NOTVALID;
+                } else if (!qrIban && hasReference && !isRF) {
+                    params.data[i].errorId = this.ID_ERR_RF_REFERENCE_NOTVALID;
+                } else if (isRF && !validateRfReference(reference)) {
+                    params.data[i].errorId = this.ID_ERR_RF_REFERENCE_NOTVALID;
                 }
 
                 if (params.data[i].errorId) {
@@ -2164,6 +2323,7 @@ Pain001Switzerland.prototype.validatePaymData = function (params) {
             }
         }
     }
+
     if (error)
         return false;
     return true;

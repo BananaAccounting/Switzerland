@@ -125,12 +125,14 @@ function isValidCountryCode(input) {
     if (countryCodes.indexOf(input.toUpperCase()) > -1) {
         return true;
     }
+    return false;
 }
 
 function isSwissCountry(input) {
     if (input.toLowerCase()==="svizzera" || input.toLowerCase()==="suisse" || input.toLowerCase()==="schweiz" || input.toLowerCase()==="switzerland") {
         return true;
     }
+    return false;
 }
 
   /**
@@ -146,3 +148,176 @@ function isSwissCountry(input) {
     return str;
 }
 
+/** 
+ * Replaces chars of the creditor reference with numbers.
+ */
+function replaceRfChars(string) {
+    string = string.replace(/A/g, 10);
+    string = string.replace(/B/g, 11);
+    string = string.replace(/C/g, 12);
+    string = string.replace(/D/g, 13);
+    string = string.replace(/E/g, 14);
+    string = string.replace(/F/g, 15);
+    string = string.replace(/G/g, 16);
+    string = string.replace(/H/g, 17);
+    string = string.replace(/I/g, 18);
+    string = string.replace(/J/g, 19);
+    string = string.replace(/K/g, 20);
+    string = string.replace(/L/g, 21);
+    string = string.replace(/M/g, 22);
+    string = string.replace(/N/g, 23);
+    string = string.replace(/O/g, 24);
+    string = string.replace(/P/g, 25);
+    string = string.replace(/Q/g, 26);
+    string = string.replace(/R/g, 27);
+    string = string.replace(/S/g, 28);
+    string = string.replace(/T/g, 29);
+    string = string.replace(/U/g, 30);
+    string = string.replace(/V/g, 31);
+    string = string.replace(/W/g, 32);
+    string = string.replace(/X/g, 33);
+    string = string.replace(/Y/g, 34);
+    string = string.replace(/Z/g, 35);
+    return string;
+}
+
+
+/**
+ * Calculates the modulo 97.
+ */
+function calculateRfModulo97(divident) {
+    var divisor = 97;
+    var cDivident = '';
+    var cRest = '';
+    for (var i in divident) {
+        var cChar = divident[i];
+        var cOperator = cRest + '' + cDivident + '' + cChar;
+        if (cOperator < parseInt(divisor)) {
+            cDivident += '' + cChar;
+        } else {
+            cRest = cOperator % divisor;
+            if (cRest == 0) {
+                cRest = '';
+            }
+            cDivident = '';
+        }
+    }
+    cRest += '' + cDivident;
+    if (cRest == '') {
+        cRest = 0;
+    }
+    return cRest;
+}
+
+
+/**
+ * Validates the creditor reference.
+ */
+function validateRfReference(ref) {
+    if (typeof ref !== "string") {
+        return false;
+    }
+
+    var pre = ref.replace(/ /g, "").toUpperCase(); // Remove whitespace, uppercase
+
+    // Check ISO 11649 RF format
+    if (!/^RF[0-9]{2}[A-Z0-9]{1,21}$/.test(pre)) {
+        return false;
+    }
+
+    ref = pre.substring(4) + pre.substring(0, 4); // Move first 4 chars to the end of ref
+
+    //Banana.console.log("validate step 1 (move first 4 chars to end): " + ref);
+
+    var num = replaceRfChars(ref); // Replace to numeric
+
+    //Banana.console.log("validate step 2 (replace chars to numeric): " + num);
+
+    var mod = calculateRfModulo97(num);
+    //Banana.console.log("validate step 3 (modulo97 of step2 string must be 1): " + mod);
+
+    return mod == 1;
+}
+
+/**
+ * The function modulo10 calculate the modulo 10 of a string,
+ * as described under the document "Postinance, Descrizione dei record,
+ * Servizi elettronici".
+ */
+function modulo10(string)
+{
+    // Description of algorithm on
+    // Postinance, Descrizione dei record, Servizi elettronici
+    var modulo10Table = [
+        [0, 9, 4, 6, 8, 2, 7, 1, 3, 5, "0"],
+        [9, 4, 6, 8, 2, 7, 1, 3, 5, 0, "9"],
+        [4, 6, 8, 2, 7, 1, 3, 5, 0, 9, "8"],
+        [6, 8, 2, 7, 1, 3, 5, 0, 9, 4, "7"],
+        [8, 2, 7, 1, 3, 5, 0, 9, 4, 6, "6"],
+        [2, 7, 1, 3, 5, 0, 9, 4, 6, 8, "5"],
+        [7, 1, 3, 5, 0, 9, 4, 6, 8, 2, "4"],
+        [1, 3, 5, 0, 9, 4, 6, 8, 2, 7, "3"],
+        [3, 5, 0, 9, 4, 6, 8, 2, 7, 1, "2"],
+        [5, 0, 9, 4, 6, 8, 2, 7, 1, 3, "1"],
+    ];
+
+    var module10Report = 0;
+
+    if (string) {
+        for (var i = 0; i < string.length; i++) {
+            switch (string[i]) {
+                case "0":
+                    module10Report = modulo10Table[module10Report][0];
+                    break;
+                case "1":
+                    module10Report = modulo10Table[module10Report][1];
+                    break;
+                case "2":
+                    module10Report = modulo10Table[module10Report][2];
+                    break;
+                case "3":
+                    module10Report = modulo10Table[module10Report][3];
+                    break;
+                case "4":
+                    module10Report = modulo10Table[module10Report][4];
+                    break;
+                case "5":
+                    module10Report = modulo10Table[module10Report][5];
+                    break;
+                case "6":
+                    module10Report = modulo10Table[module10Report][6];
+                    break;
+                case "7":
+                    module10Report = modulo10Table[module10Report][7];
+                    break;
+                case "8":
+                    module10Report = modulo10Table[module10Report][8];
+                    break;
+                case "9":
+                    module10Report = modulo10Table[module10Report][9];
+                    break;
+            }
+        }
+    }
+
+    return modulo10Table[module10Report][10];
+}
+
+/**
+ * Validates a Swiss QR reference (QRR).
+ */
+function validateQrReference(ref) {
+    if (typeof ref !== "string") {
+        return false;
+    }
+
+    var reference = ref.replace(/ /g, "");
+
+    // QRR must contain exactly 27 digits
+    if (!/^[0-9]{27}$/.test(reference)) {
+        return false;
+    }
+
+    // Validate the last check digit
+    return modulo10(reference.substring(0, 26)) === reference[26];
+}

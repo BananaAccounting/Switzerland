@@ -2,6 +2,9 @@
 
 All notable changes to the [Payment orders PAIN.001 for Switzerland](https://www.banana.ch/apps/en/node/9327) extension are documented in this file.  
 
+* 2026-12-09
+    * Published Beta Release 
+	  * Added QR reference validation
 * 2026-10-20
     * Published Stable Release 
 	    * Based on the beta version released on 2026-09-29

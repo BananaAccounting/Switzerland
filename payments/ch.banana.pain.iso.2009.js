@@ -840,7 +840,7 @@ var DomBuilder = class DomBuilder {
      * @param CustomerCreditTransferInformation $transactionInformation
      */
     appendCreditorAddressToDomElement(creditor, transactionInformation) {
-        if (transactionInformation.getCreditorCountry().length < 0 && transactionInformation.getCreditorUnstructuredAddress().length < 0) {
+        if (transactionInformation.getCreditorCountry().length <= 0 && transactionInformation.getCreditorUnstructuredAddress().length <= 0) {
             return; // No address exists, nothing to do.
         }
 
@@ -886,7 +886,7 @@ var DomBuilder = class DomBuilder {
      * @param CustomerCreditTransferInformation $transactionInformation
      */
     appendBankAddressToDomElement(bank, transactionInformation) {
-        if (transactionInformation.getBankAddress().length < 0) {
+        if (transactionInformation.getBankAddress().length <= 0) {
             return; // No address exists, nothing to do.
         }
 
