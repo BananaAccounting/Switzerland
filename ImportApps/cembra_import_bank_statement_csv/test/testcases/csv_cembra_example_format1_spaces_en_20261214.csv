@@ -1,0 +1,5 @@
+﻿Account number,Credit Card,Booking date,Merchant,Description,Type,Amount (CHF)
+123456789,Certo! Mastercard,05-12-2026,Test  Shop  Zurich,Test   purchase,Debit,7.50
+123456789,Certo! Mastercard,04-12-2026,  Test  ,  Test  ,Debit,4.10
+123456789,Certo! Mastercard,05-12-2026,Test,Test,Debit,9.90
+123456789,Certo! Mastercard,30-11-2026,Cembra,Ihre  Zahlung,Credit,3000.00

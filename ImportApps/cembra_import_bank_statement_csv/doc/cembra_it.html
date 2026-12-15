@@ -1,0 +1,41 @@
+<p>Il formato .csv è diverso per ogni banca e viene aggiornato e modificato regolarmente. In questa pagina trovi l’estensione più recente per l’importazione del formato .csv della carta di credito Cembra. Questa estensione di importazione consente di importare i movimenti della tua carta di credito Cembra in Banana Contabilità Plus. L’estensione può essere installata dal menu <strong>Estensioni</strong> &gt; <a href="https://www.banana.ch/doc/it/node/4702">Gestione estensioni</a>.</p>
+<h2 id="requirements_for_use">Requisiti d’uso</h2>
+<ul>
+	<li><a href="https://www.banana.ch/it/buy">Banana Contabilità Plus</a> con il <a href="https://www.banana.ch/it/advanced">piano Advanced</a>.</li>
+	<li>Nel file contabile, un conto per la carta di credito (di solito un conto del passivo), da usare come conto dei movimenti importati.</li>
+</ul>
+<h2 id="export_procedure">Procedura di esportazione</h2>
+<p>Esporta il file *.csv con i movimenti della carta di credito accedendo al tuo conto Cembra.</p>
+<ul>
+	<li>Apri la sezione della carta di credito e seleziona la carta per la quale desideri esportare i movimenti.</li>
+	<li>Scegli il periodo ed esporta i movimenti in formato *.csv.</li>
+	<li>Consigliamo di salvare il file in un luogo in cui puoi ritrovarlo facilmente in seguito e di <strong>non aprirlo prima di averlo importato</strong>.</li>
+</ul>
+<h2 id="import_procedure">Procedura di importazione</h2>
+<ul>
+	<li>Tramite il menu <strong>Azioni</strong> → <strong>Importa in contabilità</strong> → selezionare la casella <strong>Importa registrazioni</strong>.</li>
+	<li>Scegliere l'estensione da utilizzare, in questo caso 'Cembra - Importa movimenti .csv (Banana+ Advanced)'.</li>
+	<li>Con il pulsante <strong>Sfoglia</strong>, scegliere il file da cui importare i movimenti.</li>
+	<li>Premere il pulsante <strong>OK</strong>.</li>
+	<li>Nel dialogo successivo, indicare il conto della carta di credito e completare l’importazione.</li>
+</ul>
+<p>Per maggiori dettagli vedi la pagina <a href="https://www.banana.ch/doc/it/node/2795">Importa movimenti</a>.</p>
+<h2 id="imported_data">Come vengono importati i movimenti</h2>
+<ul>
+	<li>I movimenti di tipo <strong>Debit</strong> (acquisti, spese) sono importati come <strong>uscite</strong>: aumentano l’importo dovuto sulla carta di credito.</li>
+	<li>I movimenti di tipo <strong>Credit</strong> (pagamenti alla carta, rimborsi) sono importati come <strong>entrate</strong>: diminuiscono l’importo dovuto sulla carta di credito.</li>
+	<li>La descrizione è composta dal commerciante e dalla descrizione del movimento.</li>
+	<li>I movimenti sono importati in ordine cronologico, dal più vecchio al più recente.</li>
+</ul>
+<h2 id="error_messages">Messaggi di errore</h2>
+<ul>
+	<li><strong>Formato file *.csv non riconosciuto</strong>: Il formato del file *.csv che si sta cercando di importare non corrisponde a nessuno dei formati associati a questo filtro:
+	<ul>
+		<li>Verificare di aver scelto il file corretto.</li>
+		<li>Se il file scelto è corretto, è possibile che il nostro filtro debba essere aggiornato.</li>
+	</ul>
+	</li>
+	<li><strong>Questa estensione richiede Banana Contabilità+ Advanced</strong>: Si sta cercando di utilizzare l'estensione con una licenza diversa da quella richiesta, si prega di passare al <a href="https://www.banana.ch/it/advanced">piano Advanced</a> per poter utilizzare le funzionalità di questo filtro.</li>
+</ul>
+<h2 id="send_feedback">Inviaci un feedback</h2>
+<p>Può accadere che il formato del file *.csv venga aggiornato e che di conseguenza il filtro non funzioni più correttamente. Inviateci un <a href="https://www.banana.ch/it/feedback_form_it">feedback</a> allegando un file di esempio (*.csv) con il nuovo formato e provvederemo ad aggiornare il filtro.</p>

@@ -1,0 +1,19 @@
+{
+    "category": "import",
+    "country": "switzerland",
+    "countryCode": "ch",
+    "description": "Cembra - Import account statement .csv (Banana+ Advanced)",
+    "description.en": "Cembra - Import account statement .csv (Banana+ Advanced)",
+    "description.it": "Cembra - Importa movimenti .csv (Banana+ Advanced)",
+    "description.de": "Cembra - Bewegungen importieren .csv (Banana+ Advanced)",
+    "description.fr": "Cembra - Importer mouvements .csv (Banana+ Advanced)",
+    "id": "ch.banana.switzerland.import.cembra",
+    "language": "en",
+    "publisher": "Banana.ch",
+    "title": "Cembra - Import account statement .csv (Banana+ Advanced)",
+    "title.en": "Cembra - Import account statement .csv (Banana+ Advanced)",
+    "title.it": "Cembra - Importa movimenti .csv (Banana+ Advanced)",
+    "title.de": "Cembra - Bewegungen importieren .csv (Banana+ Advanced)",
+    "title.fr": "Cembra - Importer mouvements .csv (Banana+ Advanced)",
+    "version": "1.0"
+}

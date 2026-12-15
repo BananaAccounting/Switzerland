@@ -1,0 +1,43 @@
+%%info_test_name{csv_cembra_example_format1_en_20261214}
+\documentclass{report}
+\usepackage{longtable}
+\usepackage{color}
+\usepackage{listings}
+\usepackage[margin=1cm]{geometry}
+\begin{document}
+\newenvironment{tablevalue}[2]{\textbf{Table: #1}\begin{longtable}[l]{#2}}{\end{longtable}}
+\newenvironment{reportvalue}[1]{\textbf{Report: #1}\\}{}
+\lstnewenvironment{jsonvalue}[1]{\textbf{Json: #1}\lstset{language=Java}}{}
+\lstnewenvironment{xmlvalue}[1]{\textbf{Xml: #1}\lstset{language=Xml}}{}
+\newcommand{\info}[2]{\textit{#1: #2}\\}
+\newcommand{\fatalerror}[1]{\textbf{\textcolor[rgb]{1,0,0}{Fatal error: #1}}\\}
+\newcommand{\keyvalue}[2]{\textbf{Keyvalue: #1} #2\\}
+\newcommand{\textvalue}[1]{#1\\}
+\newcommand{\excltest}[1]{\\Excluded from compare: #1}
+\newcommand{\lognewpage}{\newpage}
+\newenvironment{testcase}[1]{\section*{Test: #1}}{\newpage}
+\newenvironment{test}[1]{\section*{Test case: #1}}{}
+%Begin test data
+\begin{tablevalue}{Format Data}{ l  l  l  l  l }
+Date & Doc & Description & Income & Expenses\\
+2026-11-30 &  & Test &  & 22.40\\
+2026-11-30 &  & Test &  & 9.45\\
+2026-11-30 &  & Test &  & 40.00\\
+2026-11-30 &  & Test &  & 1.00\\
+2026-11-30 &  & Test &  & 23.45\\
+2026-11-30 &  & Cembra, Ihre Zahlung & 3000.00 & \\
+2026-12-01 &  & Test &  & 36.00\\
+2026-12-01 &  & Test &  & 28.00\\
+2026-12-01 &  & Test &  & 8.00\\
+2026-12-02 &  & Test &  & 92.00\\
+2026-12-02 &  & Test &  & 96.80\\
+2026-12-02 &  & Test &  & 145.40\\
+2026-12-02 &  & Test &  & 14.05\\
+2026-12-03 &  & Test &  & 35.00\\
+2026-12-04 &  & Test &  & 270.00\\
+2026-12-05 &  & Test &  & 9.90\\
+2026-12-04 &  & Test &  & 4.10\\
+2026-12-05 &  & Test &  & 7.50\\
+\\
+\end{tablevalue}
+\end{document}

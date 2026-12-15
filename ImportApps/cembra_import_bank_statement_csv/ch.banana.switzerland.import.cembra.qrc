@@ -1,0 +1,7 @@
+<!DOCTYPE RCC><RCC version="1.0">
+ <qresource>
+     <file>ch.banana.switzerland.import.cembra.js</file>
+     <file>../import.utilities.js</file>
+     <file>ch.banana.switzerland.import.cembra.manifest.json</file>
+ </qresource>
+ </RCC>
