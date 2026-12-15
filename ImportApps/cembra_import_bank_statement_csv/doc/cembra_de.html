@@ -1,41 +1,35 @@
-<p>Das .csv-Format ist bei jeder Bank anders und wird regelmässig aktualisiert und geändert. Auf dieser Seite finden Sie die neueste Erweiterung zum Importieren des .csv-Formats der Cembra-Kreditkarte. Diese Importerweiterung ermöglicht es Ihnen, die Bewegungen Ihrer Cembra-Kreditkarte in Banana Buchhaltung Plus zu importieren. Die Erweiterung kann über das Menü <strong>Erweiterungen</strong> &gt; <a href="https://www.banana.ch/doc/de/node/4702">Erweiterungen verwalten</a> installiert werden.</p>
-<h2 id="requirements_for_use">Voraussetzungen für die Nutzung</h2>
+<p>Das .csv-Format ist bei jeder Bank unterschiedlich und wird regelmässig aktualisiert und geändert.</p>
+<p>Auf dieser Seite finden Sie die neueste Importerweiterung der Cembra im .csv-Format, mit der Sie die Bewegungen direkt in Banana Buchhaltung Plus importieren können.&nbsp;</p>
+<p>Die Erweiterung kann über das Menü <strong>Erweiterungen</strong> &gt; <a href="https://www.banana.ch/doc/de/node/4702">Erweiterungen verwalten</a>&nbsp;installiert werden.</p>
+<h2 id="voraussetzungen_fr_die_verwendung">Voraussetzungen für die Verwendung</h2>
 <ul>
-	<li><a href="https://www.banana.ch/de/buy">Banana Buchhaltung Plus</a> mit dem <a href="https://www.banana.ch/de/advanced">Advanced Plan</a>.</li>
-	<li>In der Buchhaltungsdatei ein Konto für die Kreditkarte (in der Regel ein Passivkonto), das als Konto der importierten Bewegungen verwendet wird.</li>
+	<li><a href="https://www.banana.ch/de/buy">Banana Buchhaltung Plus</a> mit dem <a href="https://www.banana.ch/de/advanced">Advanced-Plan</a>.</li>
 </ul>
-<h2 id="export_procedure">Exportvorgang</h2>
-<p>Exportieren Sie die *.csv-Datei mit den Bewegungen Ihrer Kreditkarte, indem Sie sich in Ihr Cembra-Konto einloggen.</p>
+<h2>Exportverfahren der Cembra</h2>
+<p>Exportieren Sie die .csv-Datei mit Ihren Bewegungen, indem Sie sich im Cembra-Portal anmelden.</p>
 <ul>
-	<li>Öffnen Sie den Bereich der Kreditkarte und wählen Sie die Karte, deren Bewegungen Sie exportieren möchten.</li>
-	<li>Wählen Sie den Zeitraum und exportieren Sie die Bewegungen im *.csv-Format.</li>
-	<li>Wir empfehlen, die Datei an einem Ort zu speichern, an dem Sie sie leicht wiederfinden, und sie <strong>vor dem Import nicht zu öffnen</strong>.</li>
+	<li>Öffnen Sie den Bereich Konten und wählen Sie das Konto aus, für das Sie die Bewegungen exportieren möchten.</li>
+	<li>Exportieren Sie Ihre Transaktionen, indem Sie das Format *.csv auswählen.</li>
+	<li>Speichern Sie die Datei auf Ihrem Computer.<br>Wir empfehlen, die Datei an einem Ort zu speichern, an dem Sie sie später leicht wiederfinden können. <strong>Öffnen Sie die Datei vor dem Import nicht</strong>.</li>
 </ul>
-<h2 id="import_procedure">Importvorgang</h2>
+<h2>Importvorgang</h2>
 <ul>
-	<li>Über <strong>Aktionen</strong> → <strong>In Buchhaltung importieren</strong> → wählen Sie die Option <strong>Importieren: Buchungen</strong>.</li>
-	<li>Wählen Sie die zu verwendende Erweiterung, in diesem Fall 'Cembra - Bewegungen importieren .csv (Banana+ Advanced)'.</li>
-	<li>Mit der Schaltfläche <strong>Durchsuchen</strong> wählen Sie die Datei aus, aus der die Bewegungen importiert werden sollen.</li>
-	<li>Drücken Sie die Schaltfläche <strong>OK</strong>.</li>
-	<li>Geben Sie im folgenden Dialog das Konto der Kreditkarte an und schliessen Sie den Import ab.</li>
+	<li>Öffnen Sie Ihre Buchhaltungsdatei (*.ac2).</li>
+	<li>Wählen Sie im Menü <strong>Aktionen&nbsp;&gt;&nbsp;In Buchhaltung importieren </strong>&gt;&nbsp;im Pulldown-Menü die Option '<strong>Importieren: Buchungen</strong>' aus.</li>
+	<li>Wählen Sie die zu verwendende Erweiterung aus – in diesem Fall 'Cembra - Bewegungen importieren .csv (Banana+ Advanced)'.</li>
+	<li>Klicken Sie auf die Schaltfläche <strong>Blättern</strong>, um die Datei auszuwählen, aus der die Bewegungen importiert werden sollen.</li>
+	<li>Bestätigen Sie mit <strong>OK</strong>.</li>
 </ul>
-<p>Weitere Details finden Sie auf der Seite <a href="https://www.banana.ch/doc/de/node/2795">Buchungen importieren</a>.</p>
-<h2 id="imported_data">Wie die Bewegungen importiert werden</h2>
+<p>Weitere Einzelheiten zum allgemeinen Import von Bewegungen finden Sie auf der Seite <a href="https://www.banana.ch/doc/de/node/2795">Bewegungen importieren</a>.</p>
+<h2 id="fehlermeldungen">Fehlermeldungen</h2>
 <ul>
-	<li>Bewegungen vom Typ <strong>Debit</strong> (Einkäufe, Gebühren) werden als <strong>Ausgaben</strong> importiert: Sie erhöhen den geschuldeten Betrag der Kreditkarte.</li>
-	<li>Bewegungen vom Typ <strong>Credit</strong> (Zahlungen an die Karte, Rückerstattungen) werden als <strong>Einnahmen</strong> importiert: Sie verringern den geschuldeten Betrag der Kreditkarte.</li>
-	<li>Die Beschreibung setzt sich aus dem Händler und der Beschreibung der Bewegung zusammen.</li>
-	<li>Die Bewegungen werden in chronologischer Reihenfolge importiert, von der ältesten bis zur neuesten.</li>
-</ul>
-<h2 id="error_messages">Fehlermeldungen</h2>
-<ul>
-	<li><strong>Nicht erkanntes *.csv-Dateiformat</strong>: Das Format der *.csv-Datei, die Sie zu importieren versuchen, stimmt mit keinem der mit diesem Filter verknüpften Formate überein:
+	<li><strong>Unbekanntes *.csv-Dateiformat</strong>: Das Format der *.csv-Datei, die Sie zu importieren versuchen, entspricht keinem der mit diesem Filter verbundenen Formate.
 	<ul>
 		<li>Überprüfen Sie, ob Sie die richtige Datei ausgewählt haben.</li>
-		<li>Falls die ausgewählte Datei korrekt ist, könnte es sein, dass unser Filter aktualisiert werden muss.</li>
+		<li>Wenn die von Ihnen gewählte Datei korrekt ist, könnte es sein, dass unser Filter aktualisiert werden muss.</li>
 	</ul>
 	</li>
-	<li><strong>Diese Erweiterung erfordert Banana Buchhaltung+ Advanced</strong>: Sie versuchen, die Erweiterung mit einer anderen Lizenz als der erforderlichen zu nutzen. Bitte upgraden Sie auf den <a href="https://www.banana.ch/de/advanced">Advanced Plan</a>, um die Funktionalitäten dieses Filters nutzen zu können.</li>
+	<li><strong>Diese Erweiterung erfordert den Advanced-Plan von Banana Buchhaltung Plus</strong>: Sie versuchen, die Erweiterung mit einer anderen Lizenz als der angeforderten zu verwenden. Bitte wechseln Sie zum <a href="https://www.banana.ch/de/advanced">Advanced-Plan</a>, um die Funktionen dieses Filters nutzen zu können.</li>
 </ul>
-<h2 id="send_feedback">Feedback senden</h2>
-<p>Es kann vorkommen, dass das Format der *.csv-Datei aktualisiert wird und der Filter daher nicht mehr korrekt funktioniert. Senden Sie uns ein <a href="https://www.banana.ch/de/feedback_form_de">Feedback</a> und fügen Sie eine Beispieldatei (*.csv) mit dem neuen Format an, damit wir den Filter aktualisieren können.</p>
+<h2 id="feedback_senden">Feedback senden</h2>
+<p>Es kann vorkommen, dass das Format der *.csv-Datei aktualisiert wird und die Erweiterung dadurch nicht mehr richtig funktioniert. Senden Sie uns bitte Ihr <a href="https://www.banana.ch/de/feedback_form_de">Feedback</a> und fügen Sie eine Beispieldatei (.csv) mit dem neuen Format bei. Wir werden die Import-Erweiterung dann entsprechend aktualisieren.</p>
