@@ -2,7 +2,7 @@
 
 Extension id: `ch.banana.switzerland.import.cembra`
 
-Imports the transactions of a Cembra credit card (e.g. Certo! Mastercard) exported in .csv format.
+Imports the transactions of a Cembra credit card exported in .csv format.
 
 ## Format 1 (2026-12-14)
 
@@ -32,8 +32,3 @@ on banana.ch (to copy and paste). `doc/index.html` shows the four versions for a
 
 `test/ch.banana.switzerland.import.cembra.test.js` with `test/testcases/csv_cembra_example_format1_en_20261214.csv` and
 `csv_cembra_example_format1_spaces_en_20261214.csv` (same rows with double spaces).
-
-## Changes
-
-- 2026-12-14: first version (format 1).
-- 2026-12-14: double spaces removed from descriptions; titles as the UBS extension (EN "Import account statement").
